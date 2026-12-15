@@ -44,12 +44,15 @@ interface Message {
 interface WorkspaceViewProps {
   workspaceId: string;
   workspaceName: string;
+  role: "OWNER" | "EDITOR" | "VIEWER";
 }
 
 export function WorkspaceView({
   workspaceId,
   workspaceName,
+  role,
 }: WorkspaceViewProps) {
+  const canEdit = role !== "VIEWER";
   const router = useRouter();
   const [documents, setDocuments] = useState<Document[]>([]);
   const [recent, setRecent] = useState<Document[]>([]);
@@ -160,6 +163,24 @@ export function WorkspaceView({
         else next.add(docId);
         return next;
       });
+    }
+  }
+
+  async function handleDelete(docId: string, filename: string) {
+    if (!window.confirm(`Delete "${filename}"? This cannot be undone.`)) return;
+    const res = await fetch(`/api/documents/${docId}`, { method: "DELETE" });
+    if (res.ok) {
+      setDocuments((prev) => prev.filter((d) => d.id !== docId));
+      setRecent((prev) => prev.filter((d) => d.id !== docId));
+      setPinnedIds((prev) => {
+        const next = new Set(prev);
+        next.delete(docId);
+        return next;
+      });
+      if (selectedDocId === docId) setSelectedDocId(null);
+    } else {
+      const data = await res.json().catch(() => ({}));
+      setUploadError(data?.error ?? `Delete failed (${res.status})`);
     }
   }
 
@@ -313,6 +334,7 @@ export function WorkspaceView({
               onChange={(e) => setSearch(e.target.value)}
               aria-label="Search documents"
             />
+            {canEdit && (
             <label className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-default)] border border-dashed border-graphite/20 py-2 text-sm text-graphite hover:border-signal hover:text-signal">
               <Upload className="h-4 w-4" />
               {uploading ? "Uploading…" : "Upload PDF, DOCX, or TXT"}
@@ -324,6 +346,7 @@ export function WorkspaceView({
                 disabled={uploading}
               />
             </label>
+            )}
             {uploadError && (
               <p className="mt-1 text-xs text-flag px-1">{uploadError}</p>
             )}
@@ -346,6 +369,7 @@ export function WorkspaceView({
                   isSelected={selectedDocId === doc.id}
                   onSelect={() => setSelectedDocId(doc.id)}
                   onPin={() => handlePin(doc.id)}
+                  onDelete={canEdit ? () => handleDelete(doc.id, doc.filename) : undefined}
                 />
               ))
             )}
@@ -359,6 +383,7 @@ export function WorkspaceView({
                     key={`recent-${doc.id}`}
                     {...doc}
                     onSelect={() => setSelectedDocId(doc.id)}
+                    onDelete={canEdit ? () => handleDelete(doc.id, doc.filename) : undefined}
                   />
                 ))}
               </div>

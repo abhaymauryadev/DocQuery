@@ -26,9 +26,11 @@ export default async function WorkspaceSettingsPage({
     <SettingsView
       workspaceId={id}
       workspaceName={result.workspace.name}
+      currentUserId={session.user.id}
       isOwner={result.membership.role === "OWNER"}
       members={members.map((m) => ({
         id: m.id,
+        userId: m.userId,
         name: m.user.name,
         email: m.user.email,
         role: m.role,

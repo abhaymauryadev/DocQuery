@@ -10,6 +10,16 @@ import { recordDevice } from "@/lib/device";
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
   adapter: PrismaAdapter(db),
+  events: {
+    // OAuth providers have already verified the email address.
+    async linkAccount({ user }) {
+      if (!user.id) return;
+      await db.user.updateMany({
+        where: { id: user.id, emailVerified: null },
+        data: { emailVerified: new Date() },
+      });
+    },
+  },
   providers: [
     ...authConfig.providers,
     Credentials({

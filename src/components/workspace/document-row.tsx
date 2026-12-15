@@ -1,7 +1,7 @@
 "use client";
 
 import type { DocStatus } from "@/types";
-import { FileText, Pin, Loader2, AlertCircle } from "lucide-react";
+import { FileText, Pin, Loader2, AlertCircle, Trash2 } from "lucide-react";
 import { cn, formatRelativeTime } from "@/lib/utils";
 
 const statusConfig: Record<
@@ -24,6 +24,7 @@ interface DocumentRowProps {
   isSelected?: boolean;
   onSelect?: () => void;
   onPin?: () => void;
+  onDelete?: () => void;
 }
 
 export function DocumentRow({
@@ -35,6 +36,7 @@ export function DocumentRow({
   isSelected,
   onSelect,
   onPin,
+  onDelete,
 }: DocumentRowProps) {
   const { label, className } = statusConfig[status];
 
@@ -88,6 +90,17 @@ export function DocumentRow({
           aria-label={isPinned ? "Unpin document" : "Pin document"}
         >
           <Pin className="h-4 w-4" />
+        </button>
+      )}
+      {onDelete && (
+        <button
+          type="button"
+          onClick={onDelete}
+          className="rounded p-1 text-graphite hover:bg-flag/10 hover:text-flag"
+          aria-label={`Delete ${filename}`}
+          title="Delete document"
+        >
+          <Trash2 className="h-4 w-4" />
         </button>
       )}
     </div>

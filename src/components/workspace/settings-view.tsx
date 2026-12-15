@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, SlidersHorizontal, Users, AlertTriangle } from "lucide-react";
+import { ArrowLeft, SlidersHorizontal, Users, AlertTriangle, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +12,7 @@ import type { Role } from "@/generated/prisma/client";
 
 interface Member {
   id: string;
+  userId: string;
   name: string | null;
   email: string;
   role: Role;
@@ -21,6 +22,7 @@ interface SettingsViewProps {
   workspaceId: string;
   workspaceName: string;
   isOwner: boolean;
+  currentUserId: string;
   members: Member[];
 }
 
@@ -36,6 +38,7 @@ export function SettingsView({
   workspaceId,
   workspaceName,
   isOwner,
+  currentUserId,
   members,
 }: SettingsViewProps) {
   const router = useRouter();
@@ -46,6 +49,50 @@ export function SettingsView({
   const [error, setError] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [confirmText, setConfirmText] = useState("");
+  const [inviteEmail, setInviteEmail] = useState("");
+  const [inviteRole, setInviteRole] = useState<Role>("VIEWER");
+  const [memberError, setMemberError] = useState("");
+  const [memberBusy, setMemberBusy] = useState(false);
+
+  async function memberRequest(url: string, init: RequestInit) {
+    setMemberBusy(true);
+    setMemberError("");
+    const res = await fetch(url, {
+      ...init,
+      headers: { "Content-Type": "application/json" },
+    });
+    setMemberBusy(false);
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setMemberError(data?.error ?? `Request failed (${res.status})`);
+      return false;
+    }
+    router.refresh();
+    return true;
+  }
+
+  async function handleAddMember(e: React.FormEvent) {
+    e.preventDefault();
+    const ok = await memberRequest(`/api/workspaces/${workspaceId}/members`, {
+      method: "POST",
+      body: JSON.stringify({ email: inviteEmail, role: inviteRole }),
+    });
+    if (ok) setInviteEmail("");
+  }
+
+  function handleRoleChange(memberId: string, role: Role) {
+    return memberRequest(`/api/workspaces/${workspaceId}/members/${memberId}`, {
+      method: "PATCH",
+      body: JSON.stringify({ role }),
+    });
+  }
+
+  function handleRemove(m: Member) {
+    if (!window.confirm(`Remove ${m.name ?? m.email} from this workspace?`)) return;
+    return memberRequest(`/api/workspaces/${workspaceId}/members/${m.id}`, {
+      method: "DELETE",
+    });
+  }
 
   async function handleRename(e: React.FormEvent) {
     e.preventDefault();
@@ -181,12 +228,82 @@ export function SettingsView({
                       </p>
                       <p className="text-xs text-graphite">{m.email}</p>
                     </div>
-                    <span className="rounded-[var(--radius-pill)] border border-graphite/20 px-2.5 py-1 font-mono text-xs text-graphite">
-                      {m.role}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      {isOwner ? (
+                        <>
+                          <select
+                            value={m.role}
+                            disabled={memberBusy}
+                            onChange={(e) =>
+                              handleRoleChange(m.id, e.target.value as Role)
+                            }
+                            aria-label={`Role for ${m.email}`}
+                            className="rounded-[var(--radius-default)] border border-graphite/20 bg-transparent px-2 py-1 font-mono text-xs text-ink"
+                          >
+                            <option value="OWNER">OWNER</option>
+                            <option value="EDITOR">EDITOR</option>
+                            <option value="VIEWER">VIEWER</option>
+                          </select>
+                          <button
+                            type="button"
+                            disabled={memberBusy}
+                            onClick={() => handleRemove(m)}
+                            className="rounded p-1 text-graphite hover:bg-flag/10 hover:text-flag"
+                            aria-label={`Remove ${m.email}`}
+                            title={m.userId === currentUserId ? "Leave workspace" : "Remove member"}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </>
+                      ) : (
+                        <span className="rounded-[var(--radius-pill)] border border-graphite/20 px-2.5 py-1 font-mono text-xs text-graphite">
+                          {m.role}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
+              {memberError && (
+                <p className="mt-3 text-xs text-flag">{memberError}</p>
+              )}
+              {isOwner ? (
+                <form
+                  onSubmit={handleAddMember}
+                  className="mt-4 flex flex-wrap items-center gap-2 border-t border-graphite/10 pt-4"
+                >
+                  <Input
+                    type="email"
+                    required
+                    placeholder="Add member by email"
+                    value={inviteEmail}
+                    onChange={(e) => setInviteEmail(e.target.value)}
+                    aria-label="Member email"
+                    className="min-w-0 flex-1"
+                  />
+                  <select
+                    value={inviteRole}
+                    onChange={(e) => setInviteRole(e.target.value as Role)}
+                    aria-label="Role for new member"
+                    className="rounded-[var(--radius-default)] border border-graphite/20 bg-transparent px-2 py-2 font-mono text-xs text-ink"
+                  >
+                    <option value="OWNER">OWNER</option>
+                    <option value="EDITOR">EDITOR</option>
+                    <option value="VIEWER">VIEWER</option>
+                  </select>
+                  <Button type="submit" disabled={memberBusy}>
+                    Add
+                  </Button>
+                </form>
+              ) : (
+                <p className="mt-4 text-xs text-graphite">
+                  Only owners can manage members.
+                </p>
+              )}
+              <p className="mt-3 text-xs text-graphite">
+                Owner: full control. Editor: upload and delete documents, ask
+                questions. Viewer: read-only, ask questions.
+              </p>
             </Card>
           )}
 

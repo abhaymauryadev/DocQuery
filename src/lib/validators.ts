@@ -35,6 +35,15 @@ export const workspaceCreateSchema = z.object({
 
 export const workspaceUpdateSchema = workspaceCreateSchema;
 
+const roleSchema = z.enum(["OWNER", "EDITOR", "VIEWER"]);
+
+export const memberAddSchema = z.object({
+  email: z.string().email("Enter a valid email.").toLowerCase().trim(),
+  role: roleSchema,
+});
+
+export const memberUpdateSchema = z.object({ role: roleSchema });
+
 export const messageCreateSchema = z.object({
   content: z.string().min(1, "Question cannot be empty.").max(4000).trim(),
 });

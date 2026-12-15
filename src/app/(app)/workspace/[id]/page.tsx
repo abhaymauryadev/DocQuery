@@ -20,6 +20,7 @@ export default async function WorkspacePage({
     <WorkspaceView
       workspaceId={id}
       workspaceName={result.workspace.name}
+      role={result.membership.role}
     />
   );
 }
