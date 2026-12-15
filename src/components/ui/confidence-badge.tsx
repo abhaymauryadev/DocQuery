@@ -19,17 +19,16 @@ export function ConfidenceBadge({
   confidence: Confidence;
   className?: string;
 }) {
-  const { label, color, dot } = config[confidence];
+  const { label, color } = config[confidence];
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] border border-graphite/10 px-2.5 py-1 text-xs font-medium font-mono",
+        "inline-flex items-center gap-1.5 rounded-[4px] border border-rule-2 px-2 py-0.5 text-xs font-medium",
         color,
         className,
       )}
     >
-      <span className={cn("h-1.5 w-1.5 rounded-full", dot)} aria-hidden />
       {label}
     </span>
   );

@@ -28,7 +28,7 @@ export default async function AppDashboardPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-2xl font-semibold text-ink">
+        <h1 className="font-display text-2xl font-medium text-ink">
           Your workspaces
         </h1>
         <div className="flex items-center gap-2">
@@ -48,10 +48,10 @@ export default async function AppDashboardPage() {
       </div>
 
       {memberships.length === 0 ? (
-        <div className="mt-12 rounded-[var(--radius-card)] border border-dashed border-graphite/20 p-12 text-center">
-          <FolderOpen className="mx-auto h-12 w-12 text-graphite/40" />
+        <div className="mt-12 rounded-[var(--radius-card)] border border-dashed border-rule-2 p-12 text-center">
+          <FolderOpen className="mx-auto h-12 w-12 text-faint" />
           <p className="mt-4 text-graphite">
-            No workspaces yet — create one to upload your first document.
+            No workspaces yet. Create one to upload your first document.
           </p>
           <Button className="mt-6" asChild>
             <Link href="/app/new">Create workspace</Link>
@@ -63,11 +63,11 @@ export default async function AppDashboardPage() {
             <Link
               key={m.workspace.id}
               href={`/workspace/${m.workspace.id}`}
-              className="rounded-[var(--radius-card)] border border-graphite/10 bg-white p-6 transition-colors hover:border-signal dark:bg-surface-1"
+              className="rounded-[var(--radius-card)] border border-rule bg-paper-2 p-6 transition-colors duration-200 hover:border-accent"
             >
-              <h2 className="font-semibold text-ink">{m.workspace.name}</h2>
-              <p className="mt-1 font-mono text-xs text-graphite">
-                {m.workspace._count.documents} documents · {m.role}
+              <h2 className="font-medium text-ink">{m.workspace.name}</h2>
+              <p className="mt-1 text-xs text-muted">
+                {m.workspace._count.documents} documents, {m.role.toLowerCase()}
               </p>
             </Link>
           ))}

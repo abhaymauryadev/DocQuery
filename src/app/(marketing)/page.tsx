@@ -15,7 +15,7 @@ const features = [
   {
     icon: ListChecks,
     title: "Sentence-level citations",
-    description: "Jump to the exact line — every time.",
+    description: "Jump to the exact line, every time.",
   },
   {
     icon: Gauge,
@@ -47,24 +47,17 @@ const features = [
 export default function HomePage() {
   return (
     <div>
-      <section className="grid grid-cols-1 items-center gap-10 px-6 py-16 sm:py-20 lg:grid-cols-[1fr_400px] lg:gap-14 lg:px-12 lg:py-24">
+      <section className="container grid grid-cols-1 items-center gap-12 py-16 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:py-16">
         <div>
-          <div className="mb-6.5 inline-flex h-7 items-center gap-2 rounded-full border border-border px-3 font-mono text-[11px] tracking-[0.06em] text-graphite">
-            <span className="h-1.5 w-1.5 animate-blink rounded-full bg-verified" />
-            SENTENCE-LEVEL CITATIONS
-          </div>
-          <h1 className="mb-6 max-w-2xl font-display text-4xl font-medium leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[60px]">
-            Ask your documents.
-            <br />
-            Get the exact sentence back.
+          <h1 className="mb-6 max-w-[14ch] text-5xl lg:text-[64px]">
+            Ask your documents. Get the exact sentence back.
           </h1>
-          <p className="mb-9 max-w-130 text-lg leading-relaxed text-graphite sm:text-[19px]">
+          <p className="mb-8 max-w-[46ch] text-lg leading-relaxed text-ink-2">
             DocQuery answers from your own files and shows you the precise
-            sentence it came from — with a confidence score. When your
-            documents don&apos;t support an answer, it says so instead of
-            guessing.
+            sentence it came from, with a confidence score. When your documents
+            don&apos;t support an answer, it says so instead of guessing.
           </p>
-          <div className="flex flex-wrap items-center gap-3.5">
+          <div className="flex flex-wrap items-center gap-3">
             <Button size="lg" asChild>
               <Link href="/signup">Start free</Link>
             </Button>
@@ -72,156 +65,134 @@ export default function HomePage() {
               <Link href="/features">See how it works</Link>
             </Button>
           </div>
-          <div className="mt-5 font-mono text-xs text-faint">
-            No credit card · 500 pages free
-          </div>
+          <p className="mt-5 text-sm text-muted">
+            No credit card. 500 pages free.
+          </p>
         </div>
 
-        <div className="flex h-95 flex-col justify-between rounded-(--radius-card) border border-border bg-card p-5 shadow-md">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-xs text-faint">
+        <div className="min-w-0 overflow-hidden rounded-[var(--radius-card)] border border-rule bg-paper-2">
+          <div className="flex items-center justify-between gap-4 border-b border-rule px-5 py-3.5">
+            <span className="measured truncate text-sm text-muted">
               acme-msa-2026.pdf
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-verified/12 px-2.5 py-1 text-xs font-semibold text-verified">
-              <span className="h-1.5 w-1.5 rounded-full bg-verified" />
+            <span className="rounded-[4px] border border-rule-2 bg-ok-soft px-2 py-0.5 text-xs font-medium text-ok">
               High confidence
             </span>
           </div>
-          <div className="space-y-2.5 rounded-[10px] border border-hair bg-paper p-3.5">
-            <div className="text-xs text-faint">
+          <div className="border-b border-rule px-5 py-5">
+            <p className="mb-1.5 text-sm font-medium text-accent">Question</p>
+            <p className="text-ink">
               What&apos;s the termination notice period?
-            </div>
-            <div className="text-sm leading-relaxed text-ink">
-              Either party may terminate this agreement with
-              <span className="font-semibold text-signal"> 60 days</span>{" "}
+            </p>
+          </div>
+          <div className="border-b border-rule px-5 py-5">
+            <p className="mb-1.5 text-sm font-medium text-muted">Answer</p>
+            <p className="text-lg leading-snug text-ink">
+              Either party may terminate this agreement with{" "}
+              <span className="rounded-[3px] bg-cool-soft px-1 text-cool">
+                60 days
+              </span>{" "}
               written notice
-              <sup className="font-mono text-[9px] text-signal">[1]</sup>.
-            </div>
+              <sup className="measured ml-0.5 text-xs text-cool">[1]</sup>.
+            </p>
           </div>
-          <div>
-            <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-skel">
-              <div className="h-full w-[94%] animate-grow rounded-full bg-verified" />
+          <div className="grid grid-cols-[auto_1fr] items-end gap-x-8 gap-y-3 bg-paper-3 px-7 py-6">
+            <span className="reading text-[56px] text-cool">0.94</span>
+            <div className="flex flex-wrap justify-end gap-x-5 gap-y-1 pb-1.5 text-sm text-muted">
+              <span className="measured">§12.3</span>
+              <span className="measured">p.14</span>
             </div>
-            <div className="font-mono text-[11px] text-faint">
-              0.94 · §12.3 · p.14
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="grid grid-cols-1 gap-7 px-6 pb-16 sm:grid-cols-2 lg:grid-cols-3 lg:px-12 lg:pb-24">
-        <div className="rounded-(--radius-card) border border-border bg-card p-7 shadow-sm">
-          <div className="mb-3 font-mono text-[11px] tracking-[0.12em] text-signal">
-            01 · PRECISION
-          </div>
-          <h3 className="mb-2 text-xl font-semibold text-ink">
-            Precision citations
-          </h3>
-          <p className="mb-5.5 text-[15px] leading-relaxed text-graphite">
-            Every claim links to the exact sentence in your source — not just
-            the document.
-          </p>
-          <div className="flex gap-3 rounded-[10px] border border-hair bg-paper p-3.5">
-            <div className="relative w-0.5 flex-none rounded-full bg-signal">
-              <span className="absolute -left-0.5 top-2 h-1.5 w-1.5 animate-pulse-soft rounded-full bg-signal" />
-              <span className="absolute -left-0.5 top-6.5 h-1.5 w-1.5 animate-pulse-soft rounded-full bg-signal [animation-delay:0.4s]" />
-            </div>
-            <div className="text-[13px] leading-relaxed text-ink">
-              The revised policy takes effect Q3
-              <sup className="font-mono text-[9px] text-signal">[1]</sup> and
-              applies to all field teams
-              <sup className="font-mono text-[9px] text-signal">[2]</sup>.
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-(--radius-card) border border-border bg-card p-7 shadow-sm">
-          <div className="mb-3 font-mono text-[11px] tracking-[0.12em] text-signal">
-            02 · CONFIDENCE
-          </div>
-          <h3 className="mb-2 text-xl font-semibold text-ink">
-            Confidence scoring
-          </h3>
-          <p className="mb-5.5 text-[15px] leading-relaxed text-graphite">
-            A calibrated score on every answer, so you know when to trust it
-            and when to check.
-          </p>
-          <div className="rounded-[10px] border border-hair bg-paper p-4">
-            <div className="mb-2.5 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-verified">
-                <span className="h-1.5 w-1.5 rounded-full bg-verified" />
-                High confidence
-              </span>
-              <span className="font-mono text-sm text-ink">0.94</span>
-            </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-skel">
-              <div className="h-full w-[94%] animate-grow rounded-full bg-verified" />
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-(--radius-card) border border-border bg-card p-7 shadow-sm">
-          <div className="mb-3 font-mono text-[11px] tracking-[0.12em] text-signal">
-            03 · HONESTY
-          </div>
-          <h3 className="mb-2 text-xl font-semibold text-ink">
-            Honest answers
-          </h3>
-          <p className="mb-5.5 text-[15px] leading-relaxed text-graphite">
-            If the documents don&apos;t support a confident answer, DocQuery
-            tells you — no invention.
-          </p>
-          <div className="rounded-[10px] border border-flag/28 bg-flag/8 p-3.5">
-            <div className="mb-1.5 flex items-center gap-2 text-xs font-semibold text-flag">
-              <span className="h-1.5 w-1.5 animate-blink rounded-full bg-flag" />
-              Not found in your documents
-            </div>
-            <div className="text-[13px] leading-relaxed text-graphite">
-              Nothing in the indexed sources addresses 2025 headcount. Try
-              rephrasing or add a source.
+            <div className="col-span-2 h-1 overflow-hidden rounded-[2px] bg-rule">
+              <div className="h-full w-[94%] origin-left rounded-[2px] bg-cool" />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-hair px-6 py-16 lg:px-12 lg:py-18">
-        <div className="mb-3.5 font-mono text-[11px] tracking-[0.14em] text-signal">
-          FEATURES
-        </div>
-        <h2 className="mb-10 max-w-155 font-display text-3xl font-medium leading-tight tracking-tight text-ink sm:text-4xl">
-          Everything you need to read with precision
+      <section className="container border-t border-rule py-20 lg:py-28">
+        <h2 className="visually-hidden">How DocQuery answers</h2>
+        <ol className="m-0 list-none space-y-12 border-l border-rule-2 p-0 pl-6 lg:space-y-16 lg:pl-10">
+          <li className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <div>
+              <h3 className="mb-2 text-2xl">Precision citations</h3>
+              <p className="text-muted">
+                Every claim links to the exact sentence in your source, not
+                just the document.
+              </p>
+            </div>
+            <div className="flex gap-4 rounded-[var(--radius-card)] border border-rule bg-paper-2 p-5">
+              <span aria-hidden className="w-0.5 flex-none rounded-[1px] bg-cool" />
+              <p className="text-ink">
+                The revised policy takes effect Q3
+                <sup className="measured ml-0.5 text-xs text-cool">[1]</sup> and
+                applies to all field teams
+                <sup className="measured ml-0.5 text-xs text-cool">[2]</sup>.
+              </p>
+            </div>
+          </li>
+          <li className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <div>
+              <h3 className="mb-2 text-2xl">Confidence scoring</h3>
+              <p className="text-muted">
+                A calibrated score on every answer, so you know when to trust
+                it and when to check.
+              </p>
+            </div>
+            <div className="rounded-[var(--radius-card)] border border-rule bg-paper-3 p-8">
+              <div className="flex items-end justify-between gap-6">
+                <span className="reading text-7xl text-cool">0.94</span>
+                <span className="mb-2 rounded-[4px] border border-rule-2 bg-ok-soft px-2 py-0.5 text-xs font-medium text-ok">
+                  High confidence
+                </span>
+              </div>
+              <div className="mt-4 h-1 overflow-hidden rounded-[2px] bg-rule">
+                <div className="h-full w-[94%] origin-left rounded-[2px] bg-cool" />
+              </div>
+            </div>
+          </li>
+          <li className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <div>
+              <h3 className="mb-2 text-2xl">Honest answers</h3>
+              <p className="text-muted">
+                If the documents don&apos;t support a confident answer,
+                DocQuery tells you. No invention.
+              </p>
+            </div>
+            <div className="rounded-[var(--radius-card)] border border-rule bg-bad-soft p-5">
+              <p className="mb-1.5 text-sm font-medium text-bad">
+                Not found in your documents
+              </p>
+              <p className="text-ink-2">
+                Nothing in the indexed sources addresses 2025 headcount. Try
+                rephrasing or add a source.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section className="container border-t border-rule py-20 lg:py-28">
+        <h2 className="mb-10 max-w-[18ch] text-4xl lg:text-5xl">
+          Read with precision
         </h2>
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+        <div className="panels grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
-            <div key={f.title} className="flex gap-4">
-              <div className="flex h-10.5 w-10.5 flex-none animate-float items-center justify-center rounded-[11px] bg-signal-tint text-signal">
-                <f.icon className="h-5 w-5" strokeWidth={2} />
-              </div>
-              <div>
-                <div className="mb-1 text-base font-semibold text-ink">
-                  {f.title}
-                </div>
-                <div className="text-sm leading-relaxed text-graphite">
-                  {f.description}
-                </div>
-              </div>
+            <div key={f.title} className="p-6 lg:p-8">
+              <f.icon className="mb-5 h-5 w-5 text-muted" strokeWidth={1.75} />
+              <h3 className="mb-1.5 text-lg">{f.title}</h3>
+              <p className="text-sm text-muted">{f.description}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="px-6 py-18 lg:px-12">
+      <section className="container border-t border-rule py-20 lg:py-28">
         <TestimonialCarousel />
       </section>
 
-      <section className="border-t border-hair px-6 py-18 lg:px-12">
-        <div className="mx-auto max-w-205">
-          <div className="mb-3.5 font-mono text-[11px] tracking-[0.14em] text-signal">
-            FAQ
-          </div>
-          <h2 className="mb-8 font-display text-3xl font-medium leading-tight tracking-tight text-ink sm:text-4xl">
-            Questions, answered
-          </h2>
+      <section className="border-t border-rule bg-paper-3 py-20 lg:py-28">
+        <div className="container grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+          <h2 className="text-4xl">Questions, answered</h2>
           <FaqAccordion />
         </div>
       </section>

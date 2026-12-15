@@ -240,14 +240,14 @@ export function WorkspaceView({
 
   return (
     <div className="flex h-[calc(100vh-0px)] flex-col">
-      <header className="flex h-14 items-center justify-between border-b border-graphite/10 px-4">
+      <header className="flex h-14 items-center justify-between border-b border-rule px-4">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="icon" asChild>
             <Link href="/app">
               <ArrowLeft className="h-4 w-4" />
             </Link>
           </Button>
-          <h1 className="font-semibold text-ink">{workspaceName}</h1>
+          <h1 className="font-medium text-ink">{workspaceName}</h1>
         </div>
         <div className="flex items-center gap-2">
           <Button
@@ -285,7 +285,7 @@ export function WorkspaceView({
             size="sm"
             onClick={() => setPaletteOpen(true)}
           >
-            <kbd className="rounded border border-graphite/20 px-2 py-0.5 font-mono text-xs text-graphite">
+            <kbd className="rounded border border-rule-2 px-2 py-0.5 font-mono text-xs text-graphite">
               ⌘K
             </kbd>
           </Button>
@@ -297,7 +297,7 @@ export function WorkspaceView({
         </div>
       </header>
 
-      <div className="flex border-b border-graphite/10 p-2 sm:hidden">
+      <div className="flex border-b border-rule p-2 sm:hidden">
         {(
           [
             { key: "documents", label: "Documents" },
@@ -323,11 +323,11 @@ export function WorkspaceView({
       <div className="flex flex-1 overflow-hidden">
         <aside
           className={cn(
-            "w-full flex-col border-r border-graphite/10 sm:flex sm:w-80",
+            "w-full flex-col border-r border-rule sm:flex sm:w-80",
             mobilePane === "documents" ? "flex" : "hidden",
           )}
         >
-          <div className="border-b border-graphite/10 p-3">
+          <div className="border-b border-rule p-3">
             <Input
               placeholder="Search documents…"
               value={search}
@@ -335,7 +335,7 @@ export function WorkspaceView({
               aria-label="Search documents"
             />
             {canEdit && (
-            <label className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-default)] border border-dashed border-graphite/20 py-2 text-sm text-graphite hover:border-signal hover:text-signal">
+            <label className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-default)] border border-dashed border-rule-2 py-2 text-sm text-graphite hover:border-signal hover:text-signal">
               <Upload className="h-4 w-4" />
               {uploading ? "Uploading…" : "Upload PDF, DOCX, or TXT"}
               <input
@@ -400,7 +400,7 @@ export function WorkspaceView({
           {view === "analytics" ? (
             analyticsLoading || !analytics ? (
               <div className="flex-1 overflow-y-auto p-6">
-                <h2 className="text-lg font-semibold text-ink">Analytics</h2>
+                <h2 className="text-lg font-medium text-ink">Analytics</h2>
                 <div className="mt-6">
                   <AnalyticsSkeleton />
                 </div>

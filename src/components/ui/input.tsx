@@ -12,10 +12,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <input
         ref={ref}
         className={cn(
-          "flex h-11 w-full rounded-[var(--radius-input)] border bg-transparent px-3 py-2 text-sm text-ink placeholder:text-graphite/60 transition-colors",
+          "flex h-11 w-full rounded-[var(--radius-pill)] border bg-paper-3 px-3 py-2 text-sm text-ink placeholder:text-faint transition-colors duration-200",
           error
             ? "border-flag focus:border-flag"
-            : "border-graphite/30 focus:border-signal",
+            : "border-muted focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           className,
         )}
         {...props}

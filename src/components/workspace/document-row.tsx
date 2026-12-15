@@ -45,8 +45,8 @@ export function DocumentRow({
       className={cn(
         "flex items-center gap-3 rounded-[var(--radius-default)] border px-3 py-2 transition-colors",
         isSelected
-          ? "border-signal bg-signal/5"
-          : "border-transparent hover:border-graphite/10 hover:bg-ink/5",
+          ? "border-signal bg-signal-tint"
+          : "border-transparent hover:border-rule hover:bg-raise",
       )}
     >
       <button
@@ -61,14 +61,14 @@ export function DocumentRow({
             {formatRelativeTime(createdAt)}
             {failureReason && (
               <span className="ml-2 text-flag" title={failureReason}>
-                — {failureReason}
+                {failureReason}
               </span>
             )}
           </p>
         </div>
         <span
           className={cn(
-            "flex items-center gap-1 text-xs font-mono",
+            "flex items-center gap-1 text-xs",
             className,
           )}
         >
@@ -84,7 +84,7 @@ export function DocumentRow({
           type="button"
           onClick={onPin}
           className={cn(
-            "rounded p-1 hover:bg-ink/5",
+            "rounded p-1 hover:bg-raise",
             isPinned ? "text-signal" : "text-graphite",
           )}
           aria-label={isPinned ? "Unpin document" : "Pin document"}

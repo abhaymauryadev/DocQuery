@@ -11,7 +11,7 @@ export default function DashboardLoading() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="rounded-[var(--radius-card)] border border-graphite/10 p-6"
+            className="rounded-[var(--radius-card)] border border-rule p-6"
           >
             <Skeleton className="h-5 w-2/3" />
             <Skeleton className="mt-2 h-3 w-1/2" />

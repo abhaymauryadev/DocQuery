@@ -36,14 +36,14 @@ function VerifyForm() {
   }, [searchParams]);
 
   return (
-    <div className="flex flex-1 items-center justify-center px-4 py-16">
+    <div className="flex w-full justify-center">
       <Card className="w-full max-w-md text-center">
         {status === "loading" && (
           <p className="text-graphite">Verifying your email…</p>
         )}
         {status === "success" && (
           <>
-            <CardTitle className="font-display text-2xl">
+            <CardTitle className="text-2xl">
               Email verified
             </CardTitle>
             <p className="mt-4 text-graphite">
@@ -56,7 +56,7 @@ function VerifyForm() {
         )}
         {status === "error" && (
           <>
-            <CardTitle className="font-display text-2xl text-flag">
+            <CardTitle className="text-2xl text-flag">
               Verification failed
             </CardTitle>
             <p className="mt-4 text-graphite">

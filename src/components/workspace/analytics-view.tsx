@@ -25,16 +25,16 @@ export function AnalyticsView({ analytics }: { analytics: AnalyticsData }) {
 
   return (
     <div className="flex-1 overflow-y-auto p-6">
-      <h2 className="text-lg font-semibold text-ink">Analytics</h2>
+      <h2 className="text-lg font-medium text-ink">Analytics</h2>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="rounded-[var(--radius-card)] border border-graphite/10 p-4"
+            className="rounded-[var(--radius-card)] border border-rule p-4"
           >
             <p className="text-xs text-graphite">{stat.label}</p>
-            <p className="mt-1 font-mono text-2xl font-semibold text-ink">
+            <p className="mt-1 font-mono text-2xl font-medium text-ink">
               {stat.value}
             </p>
           </div>
@@ -42,11 +42,11 @@ export function AnalyticsView({ analytics }: { analytics: AnalyticsData }) {
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <div className="rounded-[var(--radius-card)] border border-graphite/10 p-4">
+        <div className="rounded-[var(--radius-card)] border border-rule p-4">
           <p className="text-sm font-medium text-ink">Queries per day</p>
           <QueriesLineChart data={analytics.queriesByDay} />
         </div>
-        <div className="rounded-[var(--radius-card)] border border-graphite/10 p-4">
+        <div className="rounded-[var(--radius-card)] border border-rule p-4">
           <p className="text-sm font-medium text-ink">Confidence distribution</p>
           <ConfidenceBarChart data={analytics.confidenceDistribution} />
         </div>
@@ -186,7 +186,7 @@ function QueriesLineChart({
       </svg>
       {hover !== null && (
         <p className="mt-1 text-center font-mono text-xs text-graphite">
-          {points[hover].date} · <span className="text-ink font-semibold">{points[hover].count}</span> queries
+          {points[hover].date}, <span className="text-ink font-medium">{points[hover].count}</span> queries
         </p>
       )}
       <table className="sr-only">

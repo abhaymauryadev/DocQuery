@@ -44,9 +44,9 @@ export default function SignupPage() {
 
   if (success) {
     return (
-      <div className="flex flex-1 items-center justify-center px-4 py-16">
+      <div className="flex w-full justify-center">
         <Card className="w-full max-w-md text-center">
-          <CardTitle className="font-display text-2xl">
+          <CardTitle className="text-2xl">
             Check your email
           </CardTitle>
           <p className="mt-4 text-graphite">
@@ -62,10 +62,10 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="flex flex-1 items-center justify-center px-4 py-16">
+    <div className="flex w-full justify-center">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle className="font-display text-2xl">Create account</CardTitle>
+          <CardTitle className="text-2xl">Create account</CardTitle>
         </CardHeader>
         <div className="mb-4 flex gap-2">
           <Button
@@ -86,9 +86,9 @@ export default function SignupPage() {
           </Button>
         </div>
         <div className="mb-4 flex items-center gap-3">
-          <div className="h-px flex-1 bg-graphite/15" />
+          <div className="h-px flex-1 bg-rule" />
           <span className="text-xs text-graphite">or</span>
-          <div className="h-px flex-1 bg-graphite/15" />
+          <div className="h-px flex-1 bg-rule" />
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

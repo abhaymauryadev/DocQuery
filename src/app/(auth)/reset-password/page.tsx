@@ -58,9 +58,9 @@ function ResetPasswordForm() {
 
   if (!token || !email) {
     return (
-      <div className="flex flex-1 items-center justify-center px-4 py-16">
+      <div className="flex w-full justify-center">
         <Card className="w-full max-w-md text-center">
-          <CardTitle className="font-display text-2xl text-flag">
+          <CardTitle className="text-2xl text-flag">
             Invalid link
           </CardTitle>
           <p className="mt-4 text-graphite">
@@ -76,9 +76,9 @@ function ResetPasswordForm() {
 
   if (success) {
     return (
-      <div className="flex flex-1 items-center justify-center px-4 py-16">
+      <div className="flex w-full justify-center">
         <Card className="w-full max-w-md text-center">
-          <CardTitle className="font-display text-2xl">
+          <CardTitle className="text-2xl">
             Password updated
           </CardTitle>
           <p className="mt-4 text-graphite">
@@ -93,10 +93,10 @@ function ResetPasswordForm() {
   }
 
   return (
-    <div className="flex flex-1 items-center justify-center px-4 py-16">
+    <div className="flex w-full justify-center">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle className="font-display text-2xl">
+          <CardTitle className="text-2xl">
             Choose a new password
           </CardTitle>
         </CardHeader>

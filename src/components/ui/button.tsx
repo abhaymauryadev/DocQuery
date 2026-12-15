@@ -4,15 +4,17 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-default)] text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 min-h-[44px] px-4",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-pill)] border border-transparent text-sm font-medium transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50 min-h-[44px] px-4",
   {
     variants: {
       variant: {
-        primary: "bg-signal text-white hover:bg-signal/90 active:bg-signal/80",
+        primary:
+          "bg-accent text-accent-ink hover:bg-[color-mix(in_oklab,var(--color-accent)_88%,white)] active:bg-[color-mix(in_oklab,var(--color-accent)_80%,black)]",
         secondary:
-          "border border-graphite/30 bg-transparent text-ink hover:bg-ink/5",
-        ghost: "text-ink hover:bg-ink/5",
-        destructive: "bg-flag text-white hover:bg-flag/90",
+          "border-rule-2 bg-paper-2 text-ink hover:border-muted hover:bg-raise",
+        ghost: "text-ink hover:bg-raise",
+        destructive:
+          "border-flag bg-bad-soft text-flag hover:bg-flag hover:text-paper-3",
       },
       size: {
         default: "h-11 px-4",

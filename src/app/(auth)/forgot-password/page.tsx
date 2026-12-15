@@ -32,9 +32,9 @@ export default function ForgotPasswordPage() {
 
   if (sent) {
     return (
-      <div className="flex flex-1 items-center justify-center px-4 py-16">
+      <div className="flex w-full justify-center">
         <Card className="w-full max-w-md text-center">
-          <CardTitle className="font-display text-2xl">
+          <CardTitle className="text-2xl">
             Check your email
           </CardTitle>
           <p className="mt-4 text-graphite">
@@ -50,10 +50,10 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="flex flex-1 items-center justify-center px-4 py-16">
+    <div className="flex w-full justify-center">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle className="font-display text-2xl">
+          <CardTitle className="text-2xl">
             Reset your password
           </CardTitle>
           <p className="mt-2 text-sm text-graphite">

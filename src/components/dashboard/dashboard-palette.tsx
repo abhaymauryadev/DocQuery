@@ -25,7 +25,7 @@ export function DashboardPalette({ workspaces }: DashboardPaletteProps) {
   return (
     <>
       <Button variant="ghost" size="sm" onClick={() => setOpen(true)}>
-        <kbd className="rounded border border-graphite/20 px-2 py-0.5 font-mono text-xs text-graphite">
+        <kbd className="rounded border border-rule-2 px-2 py-0.5 font-mono text-xs text-graphite">
           ⌘K
         </kbd>
       </Button>

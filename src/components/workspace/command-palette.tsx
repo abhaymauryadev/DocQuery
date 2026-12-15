@@ -35,14 +35,14 @@ export function CommandPalette({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-ink/40 pt-[20vh]">
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-paper-3/80 pt-[20vh]">
       <Command
-        className="w-full max-w-lg overflow-hidden rounded-(--radius-card) border border-graphite/10 bg-white shadow-xl dark:bg-surface-1"
+        className="w-full max-w-lg overflow-hidden rounded-(--radius-card) border border-rule-2 bg-paper-2"
         label="Command palette"
       >
         <Command.Input
           placeholder="Jump to workspace, document, or new chat…"
-          className="w-full border-b border-graphite/10 px-4 py-3 text-sm outline-none"
+          className="w-full border-b border-rule px-4 py-3 text-sm outline-none"
         />
         <Command.List className="max-h-80 overflow-y-auto p-2">
           <Command.Empty className="px-4 py-6 text-center text-sm text-graphite">
@@ -58,7 +58,7 @@ export function CommandPalette({
                   router.push(`/workspace/${ws.id}`);
                   onOpenChange(false);
                 }}
-                className="flex cursor-pointer items-center gap-2 rounded-(--radius-default) px-3 py-2 text-sm aria-selected:bg-signal/10"
+                className="flex cursor-pointer items-center gap-2 rounded-(--radius-default) px-3 py-2 text-sm aria-selected:bg-raise"
               >
                 <FolderOpen className="h-4 w-4 text-graphite" />
                 {ws.name}
@@ -77,7 +77,7 @@ export function CommandPalette({
                   );
                   onOpenChange(false);
                 }}
-                className="flex cursor-pointer items-center gap-2 rounded-(--radius-default) px-3 py-2 text-sm aria-selected:bg-signal/10"
+                className="flex cursor-pointer items-center gap-2 rounded-(--radius-default) px-3 py-2 text-sm aria-selected:bg-raise"
               >
                 <FileText className="h-4 w-4 text-graphite" />
                 {doc.filename}
@@ -93,7 +93,7 @@ export function CommandPalette({
                 if (ws) router.push(`/workspace/${ws.id}`);
                 onOpenChange(false);
               }}
-              className="flex cursor-pointer items-center gap-2 rounded-[var(--radius-default)] px-3 py-2 text-sm aria-selected:bg-signal/10"
+              className="flex cursor-pointer items-center gap-2 rounded-[var(--radius-default)] px-3 py-2 text-sm aria-selected:bg-raise"
             >
               <MessageSquare className="h-4 w-4 text-graphite" />
               New chat

@@ -3,6 +3,14 @@ import { ImageResponse } from "next/og";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+// next/og renders outside the CSS cascade, so the Console tokens are mirrored here.
+const tokens = {
+  paper: "#0d1013",
+  ink: "#eceff2",
+  muted: "#9da2a8",
+  accent: "#f7b83d",
+};
+
 export default function Image() {
   return new ImageResponse(
     (
@@ -14,15 +22,15 @@ export default function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#F1F2EF",
+          backgroundColor: tokens.paper,
           padding: 80,
         }}
       >
         <div
           style={{
             fontSize: 64,
-            fontWeight: 600,
-            color: "#161A1F",
+            fontWeight: 500,
+            color: tokens.ink,
             marginBottom: 24,
           }}
         >
@@ -31,7 +39,7 @@ export default function Image() {
         <div
           style={{
             fontSize: 32,
-            color: "#5B6167",
+            color: tokens.muted,
             textAlign: "center",
             maxWidth: 800,
           }}
@@ -42,7 +50,7 @@ export default function Image() {
           style={{
             width: 4,
             height: 120,
-            backgroundColor: "#3557D6",
+            backgroundColor: tokens.accent,
             marginTop: 48,
             opacity: 0.6,
           }}

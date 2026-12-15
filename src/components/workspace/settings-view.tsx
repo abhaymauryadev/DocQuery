@@ -138,7 +138,7 @@ export function SettingsView({
             <ArrowLeft className="h-4 w-4" />
           </Link>
         </Button>
-        <h1 className="font-display text-2xl font-semibold text-ink">
+        <h1 className="font-display text-2xl font-medium text-ink">
           Settings
         </h1>
       </div>
@@ -154,7 +154,7 @@ export function SettingsView({
                 "flex w-full items-center gap-2 rounded-[var(--radius-default)] px-3 py-2 text-left text-sm transition-colors",
                 section === item.id
                   ? "bg-signal-tint text-signal font-medium"
-                  : "text-graphite hover:bg-ink/5 hover:text-ink",
+                  : "text-graphite hover:bg-raise hover:text-ink",
               )}
             >
               <item.icon className="h-4 w-4" />
@@ -216,7 +216,7 @@ export function SettingsView({
               <CardHeader>
                 <CardTitle>Members</CardTitle>
               </CardHeader>
-              <div className="divide-y divide-graphite/10">
+              <div className="divide-y divide-rule">
                 {members.map((m) => (
                   <div
                     key={m.id}
@@ -238,7 +238,7 @@ export function SettingsView({
                               handleRoleChange(m.id, e.target.value as Role)
                             }
                             aria-label={`Role for ${m.email}`}
-                            className="rounded-[var(--radius-default)] border border-graphite/20 bg-transparent px-2 py-1 font-mono text-xs text-ink"
+                            className="rounded-[var(--radius-default)] border border-rule-2 bg-transparent px-2 py-1 text-xs text-ink"
                           >
                             <option value="OWNER">OWNER</option>
                             <option value="EDITOR">EDITOR</option>
@@ -256,7 +256,7 @@ export function SettingsView({
                           </button>
                         </>
                       ) : (
-                        <span className="rounded-[var(--radius-pill)] border border-graphite/20 px-2.5 py-1 font-mono text-xs text-graphite">
+                        <span className="rounded-[var(--radius-pill)] border border-rule-2 px-2.5 py-1 text-xs text-muted">
                           {m.role}
                         </span>
                       )}
@@ -270,7 +270,7 @@ export function SettingsView({
               {isOwner ? (
                 <form
                   onSubmit={handleAddMember}
-                  className="mt-4 flex flex-wrap items-center gap-2 border-t border-graphite/10 pt-4"
+                  className="mt-4 flex flex-wrap items-center gap-2 border-t border-rule pt-4"
                 >
                   <Input
                     type="email"
@@ -285,7 +285,7 @@ export function SettingsView({
                     value={inviteRole}
                     onChange={(e) => setInviteRole(e.target.value as Role)}
                     aria-label="Role for new member"
-                    className="rounded-[var(--radius-default)] border border-graphite/20 bg-transparent px-2 py-2 font-mono text-xs text-ink"
+                    className="rounded-[var(--radius-default)] border border-rule-2 bg-transparent px-2 py-2 text-xs text-ink"
                   >
                     <option value="OWNER">OWNER</option>
                     <option value="EDITOR">EDITOR</option>

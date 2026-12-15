@@ -4,7 +4,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "animate-pulse rounded-[var(--radius-default)] bg-graphite/10",
+        "animate-pulse rounded-[var(--radius-default)] bg-skel",
         className,
       )}
       aria-hidden
@@ -46,7 +46,7 @@ export function AnalyticsSkeleton() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="rounded-[var(--radius-card)] border border-graphite/10 p-4"
+            className="rounded-[var(--radius-card)] border border-rule p-4"
           >
             <Skeleton className="h-3 w-20" />
             <Skeleton className="mt-2 h-6 w-14" />

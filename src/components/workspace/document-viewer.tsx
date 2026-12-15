@@ -63,7 +63,7 @@ export function DocumentViewer({
     <div className="fixed inset-0 z-40">
       <div
         className={cn(
-          "absolute inset-0 bg-ink/30 transition-opacity duration-200",
+          "absolute inset-0 bg-paper-3/70 transition-opacity duration-200",
           open ? "opacity-100" : "opacity-0",
         )}
         onClick={handleClose}
@@ -71,7 +71,7 @@ export function DocumentViewer({
       />
       <aside
         className={cn(
-          "absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-graphite/10 bg-white p-4 shadow-[var(--shadow-lg)] transition-transform duration-200 ease-out overflow-y-auto dark:bg-surface-1",
+          "absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-rule-2 bg-paper-2 p-4 transition-transform duration-200 ease-out overflow-y-auto",
           open ? "translate-x-0" : "translate-x-full",
         )}
         role="dialog"
@@ -82,7 +82,7 @@ export function DocumentViewer({
           <button
             type="button"
             onClick={handleClose}
-            className="rounded p-1 text-graphite hover:bg-ink/5 hover:text-ink"
+            className="rounded p-1 text-graphite hover:bg-raise hover:text-ink"
             aria-label="Close document viewer"
           >
             <X className="h-4 w-4" />
@@ -97,7 +97,7 @@ export function DocumentViewer({
             {highlight ? (
               <>
                 {content.slice(0, highlight.sentenceStart)}
-                <mark className="bg-signal/20 px-0.5">
+                <mark className="bg-cool-soft px-0.5 text-ink">
                   {content.slice(highlight.sentenceStart, highlight.sentenceEnd)}
                 </mark>
                 {content.slice(highlight.sentenceEnd)}

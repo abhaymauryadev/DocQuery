@@ -43,7 +43,7 @@ export function ChatInput({
   }
 
   return (
-    <div className="border-t border-graphite/10 bg-paper p-4">
+    <div className="border-t border-rule bg-paper p-4">
       {suggestions.length > 0 && (
         <div className="mb-3 flex flex-wrap gap-2">
           {suggestions.map((s) => (
@@ -52,7 +52,7 @@ export function ChatInput({
               type="button"
               onClick={() => handleSuggestion(s)}
               disabled={loading || disabled}
-              className="rounded-[var(--radius-pill)] border border-graphite/10 px-3 py-1 text-xs text-graphite hover:border-signal hover:text-signal disabled:opacity-50"
+              className="rounded-[var(--radius-pill)] border border-rule px-3 py-1 text-xs text-graphite hover:border-signal hover:text-signal disabled:opacity-50"
             >
               {s}
             </button>

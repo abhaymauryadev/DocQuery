@@ -24,7 +24,7 @@ export function ChatMessage({
   if (role === "USER") {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[80%] rounded-[var(--radius-card)] bg-signal/10 px-4 py-3 text-ink">
+        <div className="max-w-[80%] rounded-[var(--radius-card)] bg-signal-tint px-4 py-3 text-ink">
           {content}
         </div>
       </div>
@@ -33,7 +33,7 @@ export function ChatMessage({
 
   if (confidence === "NOT_FOUND") {
     return (
-      <div className="rounded-[var(--radius-card)] border border-graphite/10 bg-white p-6 dark:bg-surface-1">
+      <div className="rounded-[var(--radius-card)] border border-rule bg-paper-2 p-6">
         <ConfidenceBadge confidence="NOT_FOUND" />
         <p className="mt-3 text-ink">
           Not found in your documents. Try rephrasing your question or check
@@ -65,7 +65,7 @@ export function ChatMessage({
                 type="button"
                 onClick={() => onCitationClick?.(c)}
                 className={cn(
-                  "rounded-[var(--radius-pill)] border border-graphite/10 px-2 py-0.5 font-mono text-xs text-signal hover:bg-signal/5",
+                  "rounded-[var(--radius-pill)] border border-rule px-2 py-0.5 font-mono text-xs text-cool hover:bg-cool-soft",
                 )}
               >
                 [{i + 1}] p.{c.page}

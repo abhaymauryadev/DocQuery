@@ -1,23 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Atkinson_Hyperlegible_Mono, Host_Grotesk } from "next/font/google";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
-const inter = Inter({
+const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500"],
+  variable: "--font-host-grotesk",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const atkinsonMono = Atkinson_Hyperlegible_Mono({
   subsets: ["latin"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
+  weight: ["400", "500"],
+  variable: "--font-atkinson-mono",
   display: "swap",
 });
 
@@ -41,10 +37,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${hostGrotesk.variable} ${atkinsonMono.variable} h-full`}
     >
       <body
-        className="min-h-full flex flex-col font-sans antialiased"
+        className="min-h-full flex flex-col antialiased"
         suppressHydrationWarning
       >
         <Providers>{children}</Providers>

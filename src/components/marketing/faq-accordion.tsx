@@ -5,7 +5,7 @@ import { useState } from "react";
 const faqs = [
   {
     q: "How precise are the citations?",
-    a: "Every claim links to the exact sentence in your source document — not just the file or the page — so you can verify a fact in a single click.",
+    a: "Every claim links to the exact sentence in your source document, not just the file or the page, so you can verify a fact in a single click.",
   },
   {
     q: "What happens when the answer isn't in my documents?",
@@ -29,26 +29,27 @@ export function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <div className="border-t border-hair">
+    <div className="border-t border-rule">
       {faqs.map((f, i) => {
         const open = openIndex === i;
         return (
-          <div key={f.q} className="border-b border-hair">
+          <div key={f.q} className="border-b border-rule">
             <button
               type="button"
               onClick={() => setOpenIndex(open ? -1 : i)}
               aria-expanded={open}
-              className="flex w-full items-center justify-between gap-5 px-1 py-5 text-left"
+              className="flex w-full items-center justify-between gap-5 px-1 py-3 text-left"
             >
-              <span className="text-[17px] font-semibold text-ink">
-                {f.q}
-              </span>
-              <span className="w-5.5 flex-none text-center font-mono text-xl leading-none text-signal">
+              <span className="text-lg font-medium text-ink">{f.q}</span>
+              <span
+                aria-hidden
+                className="w-5 flex-none text-center text-xl leading-none text-accent"
+              >
                 {open ? "–" : "+"}
               </span>
             </button>
             {open ? (
-              <div className="max-w-180 px-1 pb-5.5 text-[15px] leading-relaxed text-graphite">
+              <div className="max-w-[60ch] px-1 pb-6 text-base leading-relaxed text-muted">
                 {f.a}
               </div>
             ) : null}
