@@ -60,7 +60,10 @@ export function DocumentRow({
           <p className="text-xs text-graphite">
             {formatRelativeTime(createdAt)}
             {failureReason && (
-              <span className="ml-2 text-flag" title={failureReason}>
+              <span
+                className="mt-1 line-clamp-3 break-words text-flag"
+                title={failureReason}
+              >
                 {failureReason}
               </span>
             )}

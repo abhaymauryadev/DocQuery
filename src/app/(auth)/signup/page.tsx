@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { signupAction } from "@/server/actions/auth";
+import { GitHubIcon, GoogleIcon } from "@/components/ui/brand-icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
@@ -74,6 +75,7 @@ export default function SignupPage() {
             className="flex-1"
             onClick={() => signIn("google", { callbackUrl: "/app" })}
           >
+            <GoogleIcon />
             Google
           </Button>
           <Button
@@ -82,6 +84,7 @@ export default function SignupPage() {
             className="flex-1"
             onClick={() => signIn("github", { callbackUrl: "/app" })}
           >
+            <GitHubIcon />
             GitHub
           </Button>
         </div>

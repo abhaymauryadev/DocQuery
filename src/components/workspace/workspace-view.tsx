@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -10,6 +10,9 @@ import {
   ArrowLeft,
   Download,
   Settings,
+  Command,
+  History,
+  Plus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +23,7 @@ import { ChatInput } from "@/components/chat/chat-input";
 import { CommandPalette } from "@/components/workspace/command-palette";
 import { AnalyticsView, type AnalyticsData } from "@/components/workspace/analytics-view";
 import { DocumentViewer } from "@/components/workspace/document-viewer";
+import { ChatHistory } from "@/components/workspace/chat-history";
 import { cn } from "@/lib/utils";
 import type { Citation } from "@/types";
 import type { Confidence, DocStatus } from "@/types";
@@ -65,8 +69,11 @@ export function WorkspaceView({
   const [messages, setMessages] = useState<Message[]>([]);
   const [followUps, setFollowUps] = useState<string[]>([]);
   const [asking, setAsking] = useState(false);
+  // Bumped whenever the chat changes, so late follow-ups are ignored.
+  const followUpRequest = useRef(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [view, setView] = useState<"chat" | "analytics">("chat");
+  const [view, setView] = useState<"chat" | "analytics" | "history">("chat");
+  const [chatError, setChatError] = useState<string | null>(null);
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -104,21 +111,6 @@ export function WorkspaceView({
     const interval = setInterval(fetchDocuments, 3000);
     return () => clearInterval(interval);
   }, [hasActiveProcessing, fetchDocuments]);
-
-  useEffect(() => {
-    async function initConversation() {
-      const res = await fetch(`/api/workspaces/${workspaceId}/conversations`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title: "Conversation" }),
-      });
-      if (res.ok) {
-        const conv = await res.json();
-        setConversationId(conv.id);
-      }
-    }
-    initConversation();
-  }, [workspaceId]);
 
   async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -184,25 +176,79 @@ export function WorkspaceView({
     }
   }
 
+  async function loadFollowUps(id: string) {
+    const request = followUpRequest.current;
+    try {
+      const res = await fetch(`/api/conversations/${id}/follow-ups`, {
+        method: "POST",
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (request === followUpRequest.current) setFollowUps(data.followUps);
+    } catch {
+      // Suggestions are optional.
+    }
+  }
+
+  function handleNewChat() {
+    followUpRequest.current++;
+    setConversationId(null);
+    setMessages([]);
+    setFollowUps([]);
+    setChatError(null);
+    setView("chat");
+    setMobilePane("content");
+  }
+
+  async function handleOpenChat(id: string) {
+    followUpRequest.current++;
+    setChatError(null);
+    const res = await fetch(`/api/conversations/${id}/messages`);
+    if (!res.ok) {
+      setChatError("Could not open that chat.");
+    } else {
+      setMessages(await res.json());
+      setConversationId(id);
+      setFollowUps([]);
+    }
+    setView("chat");
+  }
+
+  // Created on the first question, so visits without one leave no empty chat.
+  async function createConversation(firstQuestion: string) {
+    const res = await fetch(`/api/workspaces/${workspaceId}/conversations`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: firstQuestion.slice(0, 200) }),
+    });
+    if (!res.ok) return null;
+    const conv: { id: string } = await res.json();
+    setConversationId(conv.id);
+    return conv.id;
+  }
+
   async function handleAsk(content: string) {
-    if (!conversationId) return;
+    followUpRequest.current++;
     setAsking(true);
     setFollowUps([]);
+    setChatError(null);
 
     setMessages((prev) => [
       ...prev,
       { id: `temp-${Date.now()}`, role: "USER", content },
     ]);
 
-    const res = await fetch(`/api/conversations/${conversationId}/messages`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content }),
-    });
+    try {
+      const id = conversationId ?? (await createConversation(content));
+      if (!id) throw new Error("Could not create a conversation");
 
-    setAsking(false);
+      const res = await fetch(`/api/conversations/${id}/messages`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content }),
+      });
+      if (!res.ok) throw new Error(`Question failed (${res.status})`);
 
-    if (res.ok) {
       const data = await res.json();
       setMessages((prev) => [
         ...prev.filter((m) => !m.id.startsWith("temp-")),
@@ -215,7 +261,12 @@ export function WorkspaceView({
           citations: data.citations,
         },
       ]);
-      setFollowUps(data.followUps ?? []);
+      void loadFollowUps(id);
+    } catch (err) {
+      console.error("[ask] error:", err);
+      setChatError("Could not get an answer. Please ask again.");
+    } finally {
+      setAsking(false);
     }
   }
 
@@ -264,6 +315,26 @@ export function WorkspaceView({
           <Button
             variant="ghost"
             size="sm"
+            disabled={asking}
+            onClick={handleNewChat}
+          >
+            <Plus className="h-4 w-4" />
+            New chat
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              setView("history");
+              setMobilePane("content");
+            }}
+          >
+            <History className="h-4 w-4" />
+            History
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={() => {
               loadAnalytics();
               setMobilePane("content");
@@ -285,8 +356,10 @@ export function WorkspaceView({
             size="sm"
             onClick={() => setPaletteOpen(true)}
           >
-            <kbd className="rounded border border-rule-2 px-2 py-0.5 font-mono text-xs text-graphite">
-              ⌘K
+            <kbd className="inline-flex items-center gap-0.5 rounded border border-rule-2 px-2 py-0.5 font-mono text-xs text-graphite">
+              <Command className="h-3 w-3" />
+              <span className="sr-only">Command </span>
+              K
             </kbd>
           </Button>
           <Button variant="ghost" size="icon" asChild>
@@ -408,6 +481,13 @@ export function WorkspaceView({
             ) : (
               <AnalyticsView analytics={analytics} />
             )
+          ) : view === "history" ? (
+            <ChatHistory
+              workspaceId={workspaceId}
+              activeId={conversationId}
+              disabled={asking}
+              onSelect={handleOpenChat}
+            />
           ) : (
             <>
               <div className="flex-1 overflow-y-auto p-6 space-y-6">
@@ -427,6 +507,11 @@ export function WorkspaceView({
                   />
                 ))}
                 {asking && <ChatSkeleton />}
+                {chatError && (
+                  <p className="text-sm text-flag" role="alert">
+                    {chatError}
+                  </p>
+                )}
               </div>
               <ChatInput
                 onSubmit={handleAsk}
