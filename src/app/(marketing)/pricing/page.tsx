@@ -1,8 +1,8 @@
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
 export const metadata = {
-  title: "Pricing — DocQuery",
-  description: "Simple, transparent pricing for individuals and teams.",
+  title: "Pricing",
+  description: "DocQuery is free during early access: unlimited workspaces, PDF, DOCX and TXT support, sentence-level citations and Markdown export. No credit card.",
   alternates: { canonical: `${baseUrl}/pricing` },
 };
 

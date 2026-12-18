@@ -11,6 +11,38 @@ import { Button } from "@/components/ui/button";
 import { TestimonialCarousel } from "@/components/marketing/testimonial-carousel";
 import { FaqAccordion } from "@/components/marketing/faq-accordion";
 
+const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+
+export const metadata = {
+  title: { absolute: "DocQuery — Ask your documents, get sentence-level answers" },
+  description:
+    "Upload PDFs, DOCX, or text files and get answers with exact citations — down to the sentence. No hallucinated guesses.",
+  alternates: { canonical: baseUrl },
+  openGraph: {
+    title: "DocQuery — Ask your documents, get sentence-level answers",
+    description:
+      "Upload PDFs, DOCX, or text files and get answers with exact citations.",
+    url: baseUrl,
+    siteName: "DocQuery",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "DocQuery — sentence-level document answers",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DocQuery — Ask your documents, get sentence-level answers",
+    description:
+      "Upload PDFs, DOCX, or text files and get answers with exact citations.",
+    images: ["/opengraph-image"],
+  },
+};
+
 const features = [
   {
     icon: ListChecks,
@@ -35,7 +67,7 @@ const features = [
   {
     icon: FileText,
     title: "Any document",
-    description: "PDF, DOCX, CSV, XLSX, and more.",
+    description: "PDF, DOCX, and TXT.",
   },
   {
     icon: Lock,

@@ -3,7 +3,7 @@ import Link from "next/link";
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
 export const metadata = {
-  title: "Getting Started — DocQuery Docs",
+  title: "Getting Started",
   description:
     "Set up a workspace, upload your first document, and ask your first question in under two minutes.",
   alternates: { canonical: `${baseUrl}/docs/getting-started` },

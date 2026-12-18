@@ -3,7 +3,7 @@ import { Ruler, Gauge, Command as CommandIcon, BarChart3 } from "lucide-react";
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
 export const metadata = {
-  title: "Features — DocQuery",
+  title: "Features",
   description:
     "Sentence-level citations, confidence scoring, and honest not found answers. See how DocQuery differs from a summarizer.",
   alternates: { canonical: `${baseUrl}/features` },

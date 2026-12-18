@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: "Which file types can I upload?",
-    a: "PDF, DOCX, TXT, CSV, and XLSX, up to 100 MB each. Files are indexed sentence by sentence as they process.",
+    a: "PDF, DOCX, and TXT, up to 50 MB each. Files are indexed sentence by sentence as they process.",
   },
   {
     q: "Is my data private?",
@@ -48,11 +48,12 @@ export function FaqAccordion() {
                 {open ? "–" : "+"}
               </span>
             </button>
-            {open ? (
-              <div className="max-w-[60ch] px-1 pb-6 text-base leading-relaxed text-muted">
-                {f.a}
-              </div>
-            ) : null}
+            <div
+              hidden={!open}
+              className="max-w-[60ch] px-1 pb-6 text-base leading-relaxed text-muted"
+            >
+              {f.a}
+            </div>
           </div>
         );
       })}
