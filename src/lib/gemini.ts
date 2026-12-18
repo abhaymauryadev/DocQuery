@@ -37,27 +37,46 @@ function getGeminiKey(): string {
   return key;
 }
 
+export class GeminiRateLimitError extends Error {}
+
 async function geminiFetch<T>(
   path: string,
   body: Record<string, unknown>,
+  rateLimitRetries = 0,
 ): Promise<T> {
   const normalizedPath = path.replace(/^\/+/, "");
   const url = `${GEMINI_API_BASE}/models/${normalizedPath}?key=${encodeURIComponent(getGeminiKey())}`;
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(body),
-  });
 
-  if (!response.ok) {
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+      // Without a limit, a stalled model leaves the chat loading indefinitely.
+      signal: AbortSignal.timeout(30_000),
+    });
+
+    if (response.ok) return response.json() as Promise<T>;
+
     const detail = await response.text();
-    throw new Error(`Gemini request failed (${response.status}): ${detail}`);
-  }
+    const message = `Gemini request failed (${response.status}): ${detail}`;
+    if (response.status !== 429) throw new Error(message);
+    if (attempt >= rateLimitRetries) throw new GeminiRateLimitError(message);
 
-  return response.json() as Promise<T>;
+    // Google says how long to wait, e.g. "Please retry in 40.5s."
+    const seconds = Number(detail.match(/retry in ([\d.]+)s/i)?.[1] ?? 60);
+    await new Promise((resolve) =>
+      setTimeout(resolve, (Math.min(seconds, 60) + 1) * 1000),
+    );
+  }
 }
+
+// Indexing runs in the background, so it can wait out the per-minute quota.
+// Chat queries fail straight away.
+const retriesFor = (task: GeminiTaskType) =>
+  task === "RETRIEVAL_DOCUMENT" ? 8 : 0;
 
 export async function embedWithGemini(
   texts: string[],
@@ -99,6 +118,7 @@ async function embedSingle(
       taskType: task,
       outputDimensionality: dimensions,
     },
+    retriesFor(task),
   );
 
   const embedding = data.embedding?.values ?? [];
@@ -124,6 +144,7 @@ async function embedBatch(
         outputDimensionality: dimensions,
       })),
     },
+    retriesFor(task),
   );
 
   const embeddings = (data.embeddings ?? []).map((embedding) => embedding.values ?? []);

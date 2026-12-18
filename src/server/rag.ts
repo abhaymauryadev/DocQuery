@@ -8,7 +8,7 @@ import {
 } from "@/lib/rag/chunking";
 import { parseDocument } from "@/lib/rag/parser";
 import { downloadFile } from "@/lib/storage";
-import { generateWithGemini } from "@/lib/gemini";
+import { GeminiRateLimitError, generateWithGemini } from "@/lib/gemini";
 import type { Citation, RetrievedChunk } from "@/types";
 import OpenAI from "openai";
 
@@ -85,8 +85,14 @@ export async function processDocument(documentId: string): Promise<void> {
       },
     });
   } catch (error) {
+    console.error("[processDocument]", documentId, error);
+
     const message =
-      error instanceof Error ? error.message : "Unknown processing error";
+      error instanceof GeminiRateLimitError
+        ? "AI usage limit reached. Delete this file and upload it again later."
+        : error instanceof Error
+          ? error.message
+          : "Unknown processing error";
 
     await db.document.update({
       where: { id: documentId },

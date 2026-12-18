@@ -4,12 +4,44 @@ import { db } from "@/lib/db";
 import { AuthError, requireWorkspaceAccess } from "@/lib/rbac";
 import { messageCreateSchema } from "@/lib/validators";
 import {
-  generateFollowUps,
   logQuery,
   queryWorkspace,
 } from "@/server/rag";
 import { rateLimit } from "@/lib/api";
 import type { Citation } from "@/types";
+
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  try {
+    const { id } = await params;
+
+    const conversation = await db.conversation.findUnique({
+      where: { id },
+      include: { messages: { orderBy: { createdAt: "asc" } } },
+    });
+
+    if (!conversation) {
+      return NextResponse.json({ error: "Conversation not found" }, { status: 404 });
+    }
+
+    const { session } = await requireWorkspaceAccess(conversation.workspaceId);
+
+    // Chat history is private to the person who started it.
+    if (conversation.createdById !== session.user.id) {
+      return NextResponse.json({ error: "Conversation not found" }, { status: 404 });
+    }
+
+    return NextResponse.json(conversation.messages);
+  } catch (error) {
+    if (error instanceof AuthError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
+    console.error(error);
+    return NextResponse.json({ error: "Internal error" }, { status: 500 });
+  }
+}
 
 export async function POST(
   request: Request,
@@ -77,15 +109,9 @@ export async function POST(
       confidence,
     });
 
-    const followUps =
-      confidence !== "NOT_FOUND"
-        ? await generateFollowUps(parsed.data.content, answer)
-        : [];
-
     return NextResponse.json({
       message: assistantMessage,
       citations: citations as Citation[],
-      followUps,
       responseTimeMs,
     });
   } catch (error) {

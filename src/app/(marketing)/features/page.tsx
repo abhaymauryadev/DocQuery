@@ -53,14 +53,23 @@ const sections = [
     icon: CommandIcon,
     title: "Command palette",
     description:
-      "Press Cmd+K to jump to any workspace, document, or start a new chat. Full keyboard navigation throughout.",
+      (
+      <>
+        Press{" "}
+        <CommandIcon className="inline h-3.5 w-3.5 align-[-2px]" />
+        <span className="sr-only">Command </span>K to jump to any workspace,
+        document, or start a new chat. Full keyboard navigation throughout.
+      </>
+    ),
     demo: (
       <div className="flex items-center gap-3 rounded-[var(--radius-card)] border border-rule bg-paper-3 px-4 py-3.5">
         <span className="text-sm text-muted">
           Jump to workspace, document, or new chat…
         </span>
-        <kbd className="measured ml-auto rounded-[4px] border border-rule-2 px-1.5 py-0.5 text-xs text-ink-2">
-          ⌘K
+        <kbd className="measured ml-auto inline-flex items-center gap-0.5 rounded-[4px] border border-rule-2 px-1.5 py-0.5 text-xs text-ink-2">
+          <CommandIcon className="h-3 w-3" />
+          <span className="sr-only">Command </span>
+          K
         </kbd>
       </div>
     ),

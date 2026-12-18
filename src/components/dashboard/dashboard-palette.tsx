@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Command } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CommandPalette } from "@/components/workspace/command-palette";
 
@@ -25,8 +26,10 @@ export function DashboardPalette({ workspaces }: DashboardPaletteProps) {
   return (
     <>
       <Button variant="ghost" size="sm" onClick={() => setOpen(true)}>
-        <kbd className="rounded border border-rule-2 px-2 py-0.5 font-mono text-xs text-graphite">
-          ⌘K
+        <kbd className="inline-flex items-center gap-0.5 rounded border border-rule-2 px-2 py-0.5 font-mono text-xs text-graphite">
+          <Command className="h-3 w-3" />
+          <span className="sr-only">Command </span>
+          K
         </kbd>
       </Button>
       <CommandPalette
