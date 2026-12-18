@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -65,12 +66,13 @@ const resourceLinks = [
 
 function LogoMark() {
   return (
-    <span
-      aria-hidden
-      className="flex h-8 w-8 flex-none items-center justify-center rounded-[7px] bg-accent"
-    >
-      <span className="h-[18px] w-[3px] rounded-[1px] bg-accent-ink" />
-    </span>
+    <Image
+      src="/favicon-96x96.png"
+      alt=""
+      width={32}
+      height={32}
+      className="flex-none rounded-[7px]"
+    />
   );
 }
 

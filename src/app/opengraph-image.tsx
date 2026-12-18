@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
@@ -11,7 +13,12 @@ const tokens = {
   accent: "#f7b83d",
 };
 
-export default function Image() {
+export default async function Image() {
+  const logo = await readFile(
+    join(process.cwd(), "public/web-app-manifest-192x192.png"),
+    "base64",
+  );
+
   return new ImageResponse(
     (
       <div
@@ -26,6 +33,13 @@ export default function Image() {
           padding: 80,
         }}
       >
+        <img
+          src={`data:image/png;base64,${logo}`}
+          width={160}
+          height={160}
+          alt=""
+          style={{ borderRadius: 32, marginBottom: 40 }}
+        />
         <div
           style={{
             fontSize: 64,
@@ -46,15 +60,6 @@ export default function Image() {
         >
           Ask your documents, get sentence-level answers
         </div>
-        <div
-          style={{
-            width: 4,
-            height: 120,
-            backgroundColor: tokens.accent,
-            marginTop: 48,
-            opacity: 0.6,
-          }}
-        />
       </div>
     ),
     { ...size },
